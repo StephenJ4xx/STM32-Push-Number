@@ -1,7 +1,7 @@
 #include "lcd.h"
 #include "main.h"
 
-// Пины LCD (замените на ваши)
+//LCD Pins
 #define RS_PIN GPIO_PIN_0
 #define RS_PORT GPIOB
 #define E_PIN GPIO_PIN_1
@@ -54,10 +54,10 @@ void LCD_Init(void) {
     HAL_Delay(50);
     LCD_SendCommand(0x33);
     LCD_SendCommand(0x32);
-    LCD_SendCommand(0x28); // 4-битный режим, 2 строки
-    LCD_SendCommand(0x0C); // Включить дисплей, курсор выключен
-    LCD_SendCommand(0x06); // Инкремент курсора
-    LCD_SendCommand(0x01); // Очистить дисплей
+    LCD_SendCommand(0x28); // 4-bit mode, 2 lines
+    LCD_SendCommand(0x0C); // Turn on display, cursor off
+    LCD_SendCommand(0x06); // Increment cursor
+    LCD_SendCommand(0x01); // Clear display
     HAL_Delay(2);
 }
 

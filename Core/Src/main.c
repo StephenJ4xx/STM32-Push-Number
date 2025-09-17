@@ -90,7 +90,7 @@ int main(void)
 
   while (1) {
     if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET) {
-      HAL_Delay(50); // Дебаунс
+      HAL_Delay(50); // Debounce
 
       if (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_SET && !button_pressed) {
         button_pressed = 1;
@@ -108,7 +108,7 @@ int main(void)
       button_pressed = 0;
     }
 
-    HAL_Delay(10); // Небольшая задержка для снижения нагрузки на CPU
+    HAL_Delay(10); // A small delay to reduce CPU load
   }
 }
 
